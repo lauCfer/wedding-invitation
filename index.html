@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentina y Mauro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header class="hero">
+
+
+
+        <img src="css/kiss.svg" alt="Pareja">
+        <h1 class="couple-names">Valen & Mauro</h1>
+        <h3>Nos casamos!</h3>
+        <a class="scroll-cue" href="#invitation" aria-label="Bajar a la invitación">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v15m-7-7 7 7 7-7" />
+            </svg>
+        </a>
+
+    </header>
+    <main>
+
+        <section class="invitation" id="invitation">
+             <img class="vym-icon" src="css/vym.svg" alt="">
+            <h2>Llego el gran dia</h2>
+            <p>iefrbfebjfrejiefrhijerfjioferoirefnfrnkjernkoer
+                ngrnjregnjrnjregnjrgenjrgnjregnergjnerjrbnjrbt
+            </p>
+        </section>
+
+
+        <h2 class="events-title">Nuestra Boda</h2>
+        <div class="events-flower-wrap">
+            <img class="events-flower" src="css/flower.svg" alt="">
+        </div>
+        <div class="events-container">
+
+
+            <section class="event">
+
+                <img src="css/ring.svg" alt="Decoración vintage">
+                <h2>El civil</h2>
+                <p class="event-date">03 de abril de 2027</p>
+                <p class="event-date">10:00 h</p>
+                <p class="event-date">Registro Civil</p>
+                <p class="event-date">Av. Independencia 2846</p>
+                <a class="directions-button" href="https://maps.app.goo.gl/c3Kk99rbw2JNT2qGA" target="_blank"
+                    rel="noopener noreferrer">Cómo llegar</a>
+
+            </section>
+
+            <section class="event">
+
+                <img src="css/party.svg" alt="Decoración vintage">
+                <h2>Celebración</h2>
+                <p class="event-date">07 de abril de 2027</p>
+                <p class="event-date">16:00 h</p>
+                <p class="event-date">Casa del mar</p>
+                <p class="event-date">C. Scaglia 5400</p>
+                <a class="directions-button" href="https://maps.app.goo.gl/yD1htAcTcLuSsgt96" target="_blank"
+                    rel="noopener noreferrer">Cómo llegar</a>
+
+            </section>
+
+        </div>
+
+
+        <div class="details-container">
+        <section class="dress-code">
+           <img class="dress-icon" src="css/dresscode.svg" alt="">
+            <h2>Dress code</h2>
+            <h3>Elegante.</h3>
+            <p>Los invitamos a acompañarnos con un look elegante para esta ocasión especial.</p>
+            <p>Les pedimos reservar el color blanco exclusivamente
+                 para la novia y evitar el uso de jeans.</p>
+        </section>
+
+
+        <section class="gifts">
+            <img class="gift-icon" src="css/gift.svg" alt="">
+            <h2>Regalos</h2>
+            <p>Si desean hacernos un regalo, habrá una cajita en el salón para recibir sus sobres.</p>
+            <p>También pueden hacerlo mediante transferencia.</p>
+            <button class="gift-more-button" type="button" aria-haspopup="dialog" aria-controls="gift-modal">Ver más</button>
+            <dialog class="gift-modal" id="gift-modal" aria-labelledby="gift-modal-title">
+                <h2 id="gift-modal-title">Datos Bancarios</h2>
+                <p>Nombre del Titular: Valalal</p>
+                <p>CBU: 12345623561</p>
+                <p>Alias: <strong>valenymauro</strong></p>
+                <p>DNI:</p>
+                <p>Banco Galicia</p>
+                <button class="gift-modal-close" type="button">Cerrar</button>
+            </dialog>
+        
+        </section>
+        </div>
+
+
+
+    </main>
+
+    <footer>
+        <img class="just-married-icon" src="css/justmarried.svg" alt="">
+        Te esperamos
+
+
+        <p>Valentina & Mauro</p>
+
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+
+        const giftModal = document.querySelector('#gift-modal');
+        document.querySelector('.gift-more-button').addEventListener('click', () => giftModal.showModal());
+        document.querySelector('.gift-modal-close').addEventListener('click', () => giftModal.close());
+
+        const scrollCue = document.querySelector('.scroll-cue');
+        scrollCue.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            const destination = document.querySelector(scrollCue.getAttribute('href'));
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                destination.scrollIntoView();
+                return;
+            }
+
+            const start = window.scrollY;
+            const distance = destination.getBoundingClientRect().top;
+            const duration = 1500;
+            let startTime;
+
+            function animateScroll(time) {
+                if (startTime === undefined) startTime = time;
+                const progress = Math.min((time - startTime) / duration, 1);
+                const eased = 0.5 - Math.cos(Math.PI * progress) / 2;
+                window.scrollTo(0, start + distance * eased);
+
+                if (progress < 1) requestAnimationFrame(animateScroll);
+            }
+
+            requestAnimationFrame(animateScroll);
+        });
+    </script>
+</body>
+
+
+</html>
